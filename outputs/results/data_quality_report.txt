@@ -34,6 +34,7 @@ High        1029
   activity_group: Low=692, Medium=645, High=663
   sleep_group: Short=402, Normal=816, Long=782
   gpa_band: <3=712, 3-3.5=1084, >3.5=204
+Saved: data\student_lifestyle_numeric.csv  (columns: Student_ID, Study_Hours_Per_Day, Extracurricular_Hours_Per_Day, Sleep_Hours_Per_Day, Social_Hours_Per_Day, Physical_Activity_Hours_Per_Day, GPA, Stress_Level_Num, social_group_code, extracurricular_group_code, activity_group_code, sleep_group_code, gpa_band_code)
 
 Final shape: 2000 rows x 15 columns (0 rows removed in total)
 Saved: data\student_lifestyle_clean.csv

@@ -38,23 +38,23 @@ def run_matlab(script):
     """Run a .m file with MATLAB if installed, otherwise with Octave, otherwise skip."""
     folder, name = Path(script).parent, Path(script).stem
     if shutil.which("matlab"):
-        run(["matlab", "-batch", f"cd('{folder}'); {name}"], f"MATLAB: {script}")
-    elif shutil.which("octave"):
-        run(["octave", "--no-gui", "--eval", f"cd('{folder}'); {name}"], f"Octave: {script}")
+        run(["matlab", "-batch", f"cd('{folder.as_posix()}'); {name}"], f"MATLAB: {script}")
+    elif shutil.which("octave-cli") or shutil.which("octave"):
+        exe = shutil.which("octave-cli") or shutil.which("octave")
+        run([exe, "--no-gui", "--eval", f"cd('{folder.as_posix()}'); {name}"], f"Octave: {script}")
     else:
         print(f"\n[skipped] {script} - neither MATLAB nor Octave found on PATH")
 
 
 def main():
-    # Step 1 - prepare the data (cleaning, encoding, grouping)
-    prepare_data()                                   
+    prepare_data()                                   # Step 1 - ACTIVE
 
-    # Step 2: Python descriptive statistics (uncomment when notebooks exist)
+    # ---- Step 2: Python descriptive statistics (uncomment when notebooks exist)
     # run_notebook("teammate1_study/study_descriptive.ipynb")
     # run_notebook("teammate2_health/health_descriptive.ipynb")
     # run_notebook("teammate3_social/social_descriptive.ipynb")
 
-    # Step 3: MATLAB / Octave inference (uncomment when .m files exist)
+    # ---- Step 3: MATLAB / Octave inference (uncomment when .m files exist)
     # run_matlab("teammate1_study/study_inference.m")
     # run_matlab("teammate2_health/health_inference.m")
     # run_matlab("teammate3_social/social_inference.m")

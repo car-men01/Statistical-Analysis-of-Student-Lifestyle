@@ -23,6 +23,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 RAW_PATH = ROOT / "data" / "student_lifestyle_raw.csv"
 CLEAN_PATH = ROOT / "data" / "student_lifestyle_clean.csv"
+NUMERIC_PATH = ROOT / "data" / "student_lifestyle_numeric.csv"
 REPORT_PATH = ROOT / "outputs" / "results" / "data_quality_report.txt"
 CUTOFFS_PATH = ROOT / "outputs" / "results" / "group_cutoffs.json"
 
@@ -83,7 +84,7 @@ def tertile_group(series, name):
     return cat, {"variable": name, "q33": float(q1), "q67": float(q2)}
 
 
-# Main cleaning pipeline, called from run_all.py (or directly from the command line).
+# ------------------------------------------------------------------- main ---
 def main():
     if not RAW_PATH.exists():
         sys.exit(f"Raw file not found: {RAW_PATH}\n"
@@ -191,6 +192,17 @@ def main():
     CLEAN_PATH.parent.mkdir(parents=True, exist_ok=True)
     REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(CLEAN_PATH, index=False)
+
+    # Numbers-only copy for Octave/MATLAB (Octave cannot read text columns well).
+    # Group codes: 1 = first level ... 3 = last level (Low<Medium<High, Short<Normal<Long,
+    # gpa_band: 1 = lowest band). Read in Octave with: dlmread(file, ',', 1, 0)
+    num = df[["Student_ID"] + HOUR_COLS + [GPA_COL, "Stress_Level_Num"]].copy() \
+        if "Student_ID" in df.columns else df[HOUR_COLS + [GPA_COL, "Stress_Level_Num"]].copy()
+    for col in ["social_group", "extracurricular_group", "activity_group",
+                "sleep_group", "gpa_band"]:
+        num[col + "_code"] = df[col].cat.codes + 1
+    num.to_csv(NUMERIC_PATH, index=False)
+    log(f"Saved: {NUMERIC_PATH.relative_to(ROOT)}  (columns: {', '.join(num.columns)})")
     CUTOFFS_PATH.write_text(json.dumps(cutoffs, indent=2))
     log(f"\nFinal shape: {df.shape[0]} rows x {df.shape[1]} columns "
         f"({n_start - len(df)} rows removed in total)")
