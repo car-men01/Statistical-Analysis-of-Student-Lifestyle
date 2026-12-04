@@ -1,0 +1,8 @@
+PYTHON CROSS-CHECK (scipy) - Teammate 1
+n = 2000
+Pearson r    = 0.7345  95% CI [0.7136, 0.7540]  p = 0.000e+00
+Spearman rho = 0.7429  p = 0.000e+00
+slope        = 0.1541  95% CI [0.1478, 0.1603]
+intercept    = 1.9642  95% CI [1.9167, 2.0118]
+R^2          = 0.5394
+mean study   = 7.476  mean GPA = 3.116

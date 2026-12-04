@@ -1,0 +1,63 @@
+TEAMMATE 1 - STUDY HOURS vs GPA   (n = 2000, alpha = 0.05)
+H0: no linear relationship between study hours and GPA (rho = 0, slope = 0)
+H1: there is a linear relationship (rho ~= 0)
+
+=== 1. 95% confidence intervals for the means (t-based) ===
+Study hours per day  mean = 7.476   95% CI [7.413, 7.538]   SD = 1.424
+GPA                  mean = 3.116   95% CI [3.103, 3.129]   SD = 0.299
+
+=== 2. Normality check (Jarque-Bera, chi-square with 2 df) ===
+Study hours per day  skewness =  0.035   kurtosis =  1.819   JB =   116.71   p = 4.536e-26
+GPA                  skewness =  0.027   kurtosis =  2.627   JB =    11.83   p = 2.697e-03
+Note: with n = 2000 even tiny departures give p < 0.05. Pearson/regression need
+normal RESIDUALS (checked in section 4), and Spearman is reported as a robust check.
+
+=== 3. Correlation: study hours vs GPA ===
+Pearson  r   = 0.7345   95% CI [0.7136, 0.7540]   t = 48.38 (df = 1998)   p = 0.000e+00
+Spearman rho = 0.7429   95% CI [0.7199, 0.7643] (approx.)   p = 0.000e+00
+Interpretation: a large positive linear association (Cohen: 0.1 small, 0.3 medium, 0.5 large).
+
+=== 4. Simple linear regression: GPA ~ study hours ===
+term           estimate    std.err          t                   95% CI      p-value
+intercept        1.9642     0.0242      81.05   [   1.9167,    2.0118]    0.000e+00
+study hours      0.1541     0.0032      48.38   [   0.1478,    0.1603]    0.000e+00
+R^2 = 0.5394   adjusted R^2 = 0.5392   RMSE = 0.2027 GPA points
+F(1, 1998) = 2340.23   p = 0.000e+00   (R^2 should equal r^2 = 0.5394)
+Interpretation: each extra study hour per day is associated with a GPA change of 0.154 points
+  (95% CI [0.148, 0.160]); +1 SD of study time (1.42 h) ~ +0.219 GPA points.
+  Study hours explain 53.9% of the variation in GPA. Association, not causation.
+
+Predicted mean GPA with 95% CI for the mean response:
+   5 h/day -> 2.735   [2.717, 2.752]
+   6 h/day -> 2.889   [2.876, 2.901]
+   7 h/day -> 3.043   [3.033, 3.052]
+   8 h/day -> 3.197   [3.187, 3.206]
+   9 h/day -> 3.351   [3.338, 3.364]
+  10 h/day -> 3.505   [3.487, 3.523]
+
+Residual diagnostics:
+  mean residual = 3.41e-15, skewness = 0.021, kurtosis = 3.070, Jarque-Bera p = 7.588e-01
+  correlation |residual| vs fitted = 0.014  (near 0 -> roughly constant variance)
+  (see t1_fig07_diagnostics_octave.png: residual plot and normal Q-Q plot)
+
+=== 5. Optional: multiple regression GPA ~ study + extracurricular + social + physical ===
+The 5 hour variables sum to 24, so with all five in the model the design matrix has
+rank 5 but 6 columns (perfect collinearity). Sleep is dropped and acts as the
+reference: a coefficient = GPA change per extra hour taken FROM sleep.
+term           estimate    std.err                   95% CI      p-value
+intercept        1.8981     0.0578   [   1.7847,    2.0115]   2.667e-189
+study            0.1589     0.0045   [   0.1501,    0.1678]   3.719e-212
+extracurr.      -0.0029     0.0050   [  -0.0128,    0.0069]    5.572e-01
+social           0.0059     0.0038   [  -0.0016,    0.0133]    1.223e-01
+physical         0.0045     0.0032   [  -0.0017,    0.0107]    1.503e-01
+R^2 = 0.5410 (simple model: 0.5394)
+
+=== 6. Figures ===
+warning: using the fltk graphics toolkit is discouraged
+
+The FLTK graphics toolkit is not actively maintained and has a number
+of limitations that are unlikely to be fixed.
+The qt toolkit is recommended instead.
+Figures skipped (print: rendering with fltk toolkit requires visible figure (DISPLAY='')). The numerical results above are unaffected.
+
+Results saved to D:\UBB\Master-Anul-1\Semestrul-I\Basics-of-Statistics\Statistical-Analysis-Project\Statistical-Analysis-of-Student-Lifestyle\outputs\results\t1_results.txt
