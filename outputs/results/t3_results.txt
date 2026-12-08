@@ -1,0 +1,98 @@
+TEAMMATE 3 - SOCIAL & EXTRACURRICULAR ACTIVITY vs GPA   (n = 2000, alpha = 0.05)
+Groups = shared tertiles from prepare_data.py (Low / Medium / High hours per day).
+H0: mean GPA is equal between the groups.   H1: mean GPA differs.
+Mean differences are reported as High - Low.
+
+=== 1. Mean GPA per group with 95% confidence interval (t-based) ===
+variable         group       n     mean       SD                 95% CI
+Social           Low       696    3.143    0.306   [  3.121,   3.166]
+Social           Medium    670    3.122    0.304   [  3.099,   3.145]
+Social           High      634    3.079    0.282   [  3.057,   3.101]
+Extracurricular  Low       706    3.126    0.294   [  3.105,   3.148]
+Extracurricular  Medium    633    3.115    0.308   [  3.091,   3.139]
+Extracurricular  High      661    3.106    0.295   [  3.083,   3.128]
+
+=== 2. Assumption checks ===
+Normality of GPA within each group (Jarque-Bera, chi-square with 2 df):
+  Social           Low     skewness = -0.151   kurtosis =  2.625   JB =   6.72   p = 3.481e-02
+  Social           Medium  skewness =  0.048   kurtosis =  2.579   JB =   5.19   p = 7.462e-02
+  Social           High    skewness =  0.185   kurtosis =  2.806   JB =   4.63   p = 9.889e-02
+  Extracurricular  Low     skewness =  0.020   kurtosis =  2.504   JB =   7.30   p = 2.601e-02
+  Extracurricular  Medium  skewness = -0.001   kurtosis =  2.678   JB =   2.74   p = 2.546e-01
+  Extracurricular  High    skewness =  0.068   kurtosis =  2.689   JB =   3.17   p = 2.049e-01
+  With n > 600 per group the t-test and ANOVA are robust to mild non-normality (CLT);
+  the rank-based tests (rank-sum, Kruskal-Wallis) are reported as a check.
+Equal variances across the 3 groups:
+  Social           Bartlett p = 8.020e-02   Levene (absolute) p = 6.639e-02
+  Extracurricular  Bartlett p = 3.945e-01   Levene (absolute) p = 2.833e-01
+  -> Welch's t-test (no equal-variance assumption) is used for High vs Low.
+
+=== 3. High vs Low: Welch two-sample t-test and Wilcoxon rank-sum ===
+--- Social: High (n = 634, mean 3.079) vs Low (n = 696, mean 3.143) ---
+Welch t-test   diff = -0.0640   95% CI [-0.0956, -0.0324]   t = -3.973   df = 1327.8   p = 7.477e-05   -> reject H0
+Cohen's d      d = -0.217   95% CI [-0.325, -0.109]   (|d| 0.2 small, 0.5 medium, 0.8 large)
+Rank-sum       W(High) = 391408.0   z = -4.363   p = 1.286e-05   -> reject H0
+--- Extracurricular: High (n = 661, mean 3.106) vs Low (n = 706, mean 3.126) ---
+Welch t-test   diff = -0.0206   95% CI [-0.0518, 0.0106]   t = -1.294   df = 1358.8   p = 1.960e-01   -> do not reject H0
+Cohen's d      d = -0.070   95% CI [-0.176, 0.036]   (|d| 0.2 small, 0.5 medium, 0.8 large)
+Rank-sum       W(High) = 442597.5   z = -1.306   p = 1.915e-01   -> do not reject H0
+
+=== 4. One-way ANOVA across the 3 groups (+ Kruskal-Wallis, Bonferroni post-hoc) ===
+--- Social ---
+ANOVA          F(2, 1997) = 7.898   p = 3.831e-04   eta^2 = 0.0078 (0.78% of GPA variance)
+Kruskal-Wallis p = 7.560e-05
+  Bonferroni post-hoc (pooled ANOVA error):
+    Low    - Medium  diff = +0.0211   95% CI [-0.0175,  0.0596]   p_adj = 5.744e-01
+    Low    - High    diff = +0.0640   95% CI [ 0.0249,  0.1032]   p_adj = 2.776e-04  *
+    Medium - High    diff = +0.0430   95% CI [ 0.0034,  0.0825]   p_adj = 2.775e-02  *
+--- Extracurricular ---
+ANOVA          F(2, 1997) = 0.820   p = 4.407e-01   eta^2 = 0.0008 (0.08% of GPA variance)
+Kruskal-Wallis p = 4.465e-01
+  Bonferroni post-hoc (pooled ANOVA error):
+    Low    - Medium  diff = +0.0117   95% CI [-0.0274,  0.0509]   p_adj = 1.000e+00
+    Low    - High    diff = +0.0206   95% CI [-0.0181,  0.0593]   p_adj = 6.080e-01
+    Medium - High    diff = +0.0089   95% CI [-0.0309,  0.0487]   p_adj = 1.000e+00
+
+=== 5. Two-way ANOVA: GPA ~ social * extracurricular (Type III SS) ===
+The 3 x 3 design is unbalanced (cell sizes differ), so Type III sums of squares are used.
+source                          Sum Sq.     df         F      p-value part.eta^2
+social                           1.5615      2     8.894    1.427e-04     0.0089
+extracurricular                  0.3512      2     2.000    1.356e-01     0.0020
+social*extracurricular           1.8466      4     5.259    3.260e-04     0.0105
+Error                          174.7764   1991   MSE = 0.08778
+Interpretation: the interaction is significant (p = 3.260e-04): the GPA gap between social
+  groups depends on the extracurricular level (see t3_fig06_mean_gpa_interaction.png).
+  It is a small effect (partial eta^2 ~ 0.010), so main effects are read with care.
+
+=== 6. Chi-square test of independence: group x GPA band ===
+--- Social group x GPA band ---
+             <3.0  3.0-3.5     >3.5     row %:   <3.0  3.0-3.5   >3.5
+Low           208      398       90              29.9     57.2   12.9
+Medium        239      362       69              35.7     54.0   10.3
+High          265      324       45              41.8     51.1    7.1
+chi2 = 26.573   df = 4   p = 2.424e-05   Cramer's V = 0.082   (min expected count = 64.7 >= 5)
+--- Extracurricular group x GPA band ---
+             <3.0  3.0-3.5     >3.5     row %:   <3.0  3.0-3.5   >3.5
+Low           234      389       83              33.1     55.1   11.8
+Medium        232      340       61              36.7     53.7    9.6
+High          246      355       60              37.2     53.7    9.1
+chi2 = 4.731   df = 4   p = 3.161e-01   Cramer's V = 0.034   (min expected count = 64.6 >= 5)
+
+=== 7. Follow-up: social group adjusted for study hours (ANCOVA) ===
+corr(social hours, study hours) = -0.1378  (the 5 daily hours sum to 24: more socializing
+  leaves less time to study, and study hours are the strongest predictor of GPA - Teammate 1).
+  social       F(2, 1996) =     0.066   p = 9.362e-01
+  study hours  F(1, 1996) =  2304.156   p = 0.000e+00
+Interpretation: once study hours are held constant the social group no longer matters
+  (p = 9.362e-01): the lower GPA of very social students is explained by their shorter study time.
+
+=== 8. Summary ===
+Social           High - Low = -0.064 GPA points (statistically significant, p = 7.477e-05), Cohen's d = -0.22 (small effect).
+Extracurricular  High - Low = -0.021 GPA points (not significant, p = 1.960e-01), Cohen's d = -0.07 (negligible effect).
+Statistically significant is not the same as practically meaningful: with n = 2000 even a
+difference of a few hundredths of a GPA point is detectable. Association, not causation.
+
+=== 9. Figures ===
+Saved t3_fig08_boxplots_octave.png and t3_fig09_posthoc_octave.png
+
+Results saved to D:\Users\Robert\Statistical-Analysis-of-Student-Lifestyle\t3_social\..\outputs\results\t3_results.txt

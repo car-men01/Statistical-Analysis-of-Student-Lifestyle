@@ -1,0 +1,9 @@
+,,count,count,count,row_percent,row_percent,row_percent
+gpa_band,,<3,3-3.5,>3.5,<3,3-3.5,>3.5
+variable,group,,,,,,
+Social,Low,208,398,90,29.9,57.2,12.9
+Social,Medium,239,362,69,35.7,54.0,10.3
+Social,High,265,324,45,41.8,51.1,7.1
+Extracurricular,Low,234,389,83,33.1,55.1,11.8
+Extracurricular,Medium,232,340,61,36.7,53.7,9.6
+Extracurricular,High,246,355,60,37.2,53.7,9.1

@@ -1,0 +1,29 @@
+PYTHON CROSS-CHECK (scipy/numpy) - Teammate 3
+n = 2000   (differences are High - Low)
+--- Social ---
+Welch t-test     diff = -0.0640  95% CI [-0.0956, -0.0324]  t = -3.973  df = 1327.8  p = 7.477e-05
+Cohen's d        d = -0.217  95% CI [-0.325, -0.109]
+Rank-sum         W(High) = 391408.0  U = 190113.0  p = 1.286e-05
+One-way ANOVA    F(2, 1997) = 7.898  p = 3.831e-04  eta^2 = 0.0078
+Kruskal-Wallis   H = 18.980  p = 7.560e-05
+  post-hoc    Low - Medium diff = 0.0211  Bonferroni CI [-0.0175, 0.0596]  p_adj = 5.744e-01
+  post-hoc    Low - High   diff = 0.0640  Bonferroni CI [0.0249, 0.1032]  p_adj = 2.776e-04
+  post-hoc Medium - High   diff = 0.0430  Bonferroni CI [0.0034, 0.0825]  p_adj = 2.775e-02
+Chi-square x gpa_band  chi2 = 26.573  df = 4  p = 2.424e-05  Cramer's V = 0.082
+--- Extracurricular ---
+Welch t-test     diff = -0.0206  95% CI [-0.0518, 0.0106]  t = -1.294  df = 1358.8  p = 1.960e-01
+Cohen's d        d = -0.070  95% CI [-0.176, 0.036]
+Rank-sum         W(High) = 442597.5  U = 223806.5  p = 1.915e-01
+One-way ANOVA    F(2, 1997) = 0.820  p = 4.407e-01  eta^2 = 0.0008
+Kruskal-Wallis   H = 1.613  p = 4.465e-01
+  post-hoc    Low - Medium diff = 0.0117  Bonferroni CI [-0.0274, 0.0509]  p_adj = 1.000e+00
+  post-hoc    Low - High   diff = 0.0206  Bonferroni CI [-0.0181, 0.0593]  p_adj = 6.080e-01
+  post-hoc Medium - High   diff = 0.0089  Bonferroni CI [-0.0309, 0.0487]  p_adj = 1.000e+00
+Chi-square x gpa_band  chi2 = 4.731  df = 4  p = 3.161e-01  Cramer's V = 0.034
+--- Two-way ANOVA (Type III SS): GPA ~ social * extracurricular ---
+social               SS = 1.5615  df = 2  F = 8.894  p = 1.427e-04  partial eta^2 = 0.0089
+extracurricular      SS = 0.3512  df = 2  F = 2.000  p = 1.356e-01  partial eta^2 = 0.0020
+social x extracurr.  SS = 1.8466  df = 4  F = 5.259  p = 3.260e-04  partial eta^2 = 0.0105
+error                SS = 174.7764  df = 1991  MSE = 0.08778
+ANCOVA social group | study hours   F(2, 1996) = 0.066  p = 9.362e-01
+corr(social hours, study hours) r = -0.1378  p = 6.046e-10
