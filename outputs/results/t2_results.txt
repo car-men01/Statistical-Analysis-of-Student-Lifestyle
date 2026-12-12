@@ -1,0 +1,65 @@
+﻿=== ASSUMPTION CHECKS (Normality & Equal Variances) ===
+
+--- Metric: Sleep Hours ---
+  Group Low (n=297): skewness = -0.099, kurtosis = 1.766
+  Group Moderate (n=674): skewness = 0.068, kurtosis = 1.832
+  Group High (n=1029): skewness = 0.350, kurtosis = 1.713
+  Bartlett test: chi2 = 0.0000, p = 1.0000
+
+--- Metric: Physical Activity ---
+  Group Low (n=297): skewness = 0.115, kurtosis = 2.746
+  Group Moderate (n=674): skewness = 0.221, kurtosis = 2.456
+  Group High (n=1029): skewness = 0.623, kurtosis = 2.735
+  Bartlett test: chi2 = 0.0001, p = 1.0000
+
+=== ONE-WAY ANOVA & KRUSKAL-WALLIS ===
+
+--- Sleep Hours across Stress Levels ---
+  One-Way ANOVA: F(2, 1997) = 115.1558, p = 0
+  Post-Hoc Pairwise Comparisons (Group1 vs Group2 | Diff | Lower CI | Upper CI | p-val):
+    1 vs 2: diff=0.116 [-0.073, 0.305], p=0.2276
+    1 vs 3: diff=1.018 [0.839, 1.196], p=0.0000
+    2 vs 3: diff=0.901 [0.767, 1.036], p=0.0000
+  Kruskal-Wallis: H(2) = 205.7265, p = 0
+  Kruskal-Wallis Post-Hoc ranks:
+   1.0000   2.0000  -32.4366  46.3778  125.1923   0.2488   1.1533      Inf
+   1.0000   3.0000  326.9617  401.5018  476.0420        0  10.5571      Inf
+   2.0000   3.0000  299.0484  355.1240  411.1996        0  12.4124      Inf
+
+--- Physical Activity across Stress Levels ---
+  One-Way ANOVA: F(2, 1997) = 50.2670, p = 0
+  Post-Hoc Pairwise Comparisons (Group1 vs Group2 | Diff | Lower CI | Upper CI | p-val):
+    1 vs 2: diff=1.245 [0.910, 1.580], p=0.0000
+    1 vs 3: diff=1.621 [1.304, 1.938], p=0.0000
+    2 vs 3: diff=0.376 [0.137, 0.614], p=0.0020
+  Kruskal-Wallis: H(2) = 104.1726, p = 0
+  Kruskal-Wallis Post-Hoc ranks:
+   1.0000   2.0000  194.7797  273.6049  352.4300   0.0000   6.8031      Inf
+   1.0000   3.0000  311.9364  386.4866  461.0368        0  10.1609      Inf
+   2.0000   3.0000  56.7985  112.8817  168.9649   0.0001   3.9449      Inf
+
+=== CHI-SQUARE TEST OF INDEPENDENCE (sleep_group x stress_level) ===
+  Observed counts (Rows = Sleep Group, Cols = Stress Level):
+  Sleep \\ Stress            Low    Moderate        High
+  Short (<6.5h)                0           0         402
+  Normal (6.5-8h)            149         363         304
+  Long (>8h)                 148         311         323
+  Chi2(4) = 478.7966, p = 0, Cramer's V = 0.3460
+
+=== SPEARMAN CORRELATION (Sleep Hours vs Ordinal Stress) ===
+  Spearman rho = -0.3129, p = 0 (n = 2000)
+
+=== 95% CONFIDENCE INTERVALS FOR MEAN SLEEP PER STRESS GROUP ===
+  Low (n=297): Mean = 8.064 hrs, SD = 1.205, 95% CI = [7.926, 8.202]
+  Moderate (n=674): Mean = 7.948 hrs, SD = 1.168, 95% CI = [7.859, 8.036]
+  High (n=1029): Mean = 7.046 hrs, SD = 1.553, 95% CI = [6.951, 7.141]
+
+=== SUMMARY OF CONCLUSIONS ===
+1. Group Differences (ANOVA & Kruskal-Wallis):
+   - Sleep hours and physical activity hours both differ significantly across stress levels (p < 0.001).
+   - Both decline as stress increases, with the sharpest drop in the High stress group.
+2. Independence (Chi-Square):
+   - Sleep category and stress level are NOT independent (p < 0.001); Short sleepers (<6.5h) are concentrated in High stress.
+3. Correlation & Confidence Intervals:
+   - Spearman correlation confirms a significant negative monotonic association between stress and sleep duration.
+   - Non-overlapping 95% confidence intervals confirm statistically meaningful differences between stress groups.

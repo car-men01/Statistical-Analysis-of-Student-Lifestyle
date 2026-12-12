@@ -8,7 +8,7 @@ if exist('OCTAVE_VERSION', 'builtin')
 end
 
 % --- 1. Configuration & Data Loading ---
-csv_file = '../data/student_lifestyle_dataset.csv'; % <-- Update path/filename if needed
+csv_file = '../data/student_lifestyle_clean.csv';
 col_stress   = 'Stress_Level';
 col_sleep    = 'Sleep_Hours_Per_Day';
 col_activity = 'Physical_Activity_Hours_Per_Day';
