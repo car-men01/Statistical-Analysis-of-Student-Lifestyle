@@ -39,8 +39,9 @@ def run_matlab(script):
     folder, name = Path(script).parent, Path(script).stem
     if shutil.which("matlab"):
         run(["matlab", "-batch", f"cd('{folder.as_posix()}'); {name}"], f"MATLAB: {script}")
-    elif shutil.which("octave-cli") or shutil.which("octave"):
-        exe = shutil.which("octave-cli") or shutil.which("octave")
+    elif shutil.which("octave") or shutil.which("octave-cli"):
+        # prefer "octave": with --no-gui it still has the qt toolkit, which can save figures
+        exe = shutil.which("octave") or shutil.which("octave-cli")
         run([exe, "--no-gui", "--eval", f"cd('{folder.as_posix()}'); {name}"], f"Octave: {script}")
     else:
         print(f"\n[skipped] {script} - neither MATLAB nor Octave found on PATH")
@@ -52,12 +53,12 @@ def main():
     # ---- Step 2: Python descriptive statistics (uncomment when notebooks exist)
     # run_notebook("t1_study_gpa/study_descriptive.ipynb")
     # run_notebook("t2_health/health_descriptive.ipynb")
-    # run_notebook("t3_social/social_descriptive.ipynb")
+    run_notebook("t3_social/social_descriptive.ipynb")
 
     # ---- Step 3: MATLAB / Octave inference (uncomment when .m files exist)
     # run_matlab("t1_study_gpa/study_inference.m")
     # run_matlab("t2_health/health_inference.m")
-    # run_matlab("t3_social/social_inference.m")
+    run_matlab("t3_social/social_inference.m")
 
     print("\nPipeline finished.")
 

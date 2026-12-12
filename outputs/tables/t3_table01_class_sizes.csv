@@ -1,0 +1,7 @@
+variable,group,rule,count,percent,hours_min,hours_max,hours_mean
+Social,Low,<= 1.7 h,696,34.8,0.0,1.7,0.85
+Social,Medium,1.7 - 3.6 h,670,33.5,1.8,3.6,2.69
+Social,High,> 3.6 h,634,31.7,3.7,6.0,4.75
+Extracurricular,Low,<= 1.4 h,706,35.3,0.0,1.4,0.7
+Extracurricular,Medium,1.4 - 2.6 h,633,31.6,1.5,2.6,2.03
+Extracurricular,High,> 2.6 h,661,33.0,2.7,4.0,3.33
