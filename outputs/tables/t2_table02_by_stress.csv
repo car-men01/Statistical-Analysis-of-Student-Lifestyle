@@ -1,0 +1,6 @@
+,Sleep_Hours_Per_Day,Sleep_Hours_Per_Day,Sleep_Hours_Per_Day,Sleep_Hours_Per_Day,Sleep_Hours_Per_Day,Physical_Activity_Hours_Per_Day,Physical_Activity_Hours_Per_Day,Physical_Activity_Hours_Per_Day,Physical_Activity_Hours_Per_Day,Physical_Activity_Hours_Per_Day
+,count,mean,std,median,IQR,count,mean,std,median,IQR
+Stress_Level_Num,,,,,,,,,,
+1,297,8.064,1.205,8.0,2.0,297,5.582,2.377,5.3,3.4
+2,674,7.948,1.168,7.9,2.075,674,4.337,2.243,4.25,3.4
+3,1029,7.046,1.553,6.8,2.8,1029,3.961,2.604,3.6,3.9

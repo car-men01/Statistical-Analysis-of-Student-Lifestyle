@@ -1,0 +1,4 @@
+,n,mean,median,mode,std,variance,min,Q1,Q3,max,IQR,range,skewness,kurtosis
+Sleep_Hours_Per_Day,2000.0,7.501,7.5,5.4,1.461,2.134,5.0,6.2,8.8,10.0,2.6,5.0,-0.007,-1.213
+Physical_Activity_Hours_Per_Day,2000.0,4.328,4.1,4.3,2.514,6.321,0.0,2.4,6.1,13.0,3.7,13.0,0.399,-0.434
+Stress_Level_Num,2000.0,2.366,3.0,3.0,0.728,0.529,1.0,2.0,3.0,3.0,1.0,2.0,-0.686,-0.833
